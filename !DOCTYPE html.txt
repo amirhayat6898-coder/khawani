@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khawaani Wedding Photography</title>
+<meta name="claude:search" content="A full website for Khawaani, a wedding photography studio. Visitors see an illustrated hero of a couple under a garlanded arch, the events covered, a sliding portfolio, packages with prices, how a booking works, common questions and an enquiry form. Deep maroon, rose and marigold colours with elegant serif lettering, like a wedding card or album.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, festive, unhurried
+   IDEA a wedding card and album: maroon cover, rose pages, marigold garlands
+   PICTURE a couple under a pointed arch strung with marigold, lit lanterns overhead
+   COLOUR maroon #6b0f2a ground bands, rose #f6c9cf support, marigold #f5a524 accent, white pages
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT full-bleed scene, name in the quiet left sky; phone stacks name over scene */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16050a);--ink:light-dark(#2a0a12,#f8e9ec);--soft:light-dark(#6d4a52,#cdb0b6);--page:light-dark(#fdf0f2,#22080f);--line:light-dark(#efd3d8,#3d1620);--maroon:#6b0f2a;--deep:light-dark(#4a0a1d,#2a0510);--rose:#f6c9cf;--gold:#f5a524;--field:light-dark(#ffffff,#1c060c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,50px)}
+h3{font-size:28px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 16px "Jost",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:#3a0614}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+nav{position:sticky;top:0;z-index:10;background:var(--maroon);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 26px "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.04em;margin-right:auto}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.88;padding:10px 0;display:inline-block}
+nav ul a:hover{opacity:1;color:var(--rose)}
+nav .btn{min-height:40px;padding:0 18px}
+.hero{background:linear-gradient(#2a0510,#6b0f2a);color:#fff;display:grid;min-height:min(86svh,780px);position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .copy{position:relative;align-self:center;padding:48px max(5vw,16px);max-width:560px}
+.hero h1{font-size:clamp(64px,10vw,128px);font-weight:700;letter-spacing:.02em}
+.hero p{font-size:19px;margin:18px 0 30px;color:#fbe3e7;max-width:30ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.glow{animation:glow 3.2s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}html{scroll-behavior:auto}}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts div{background:var(--page);border-radius:18px;padding:22px}
+.facts b{display:block;font:600 22px "Cormorant Garamond",serif;color:light-dark(var(--maroon),var(--rose));margin-bottom:4px}
+.facts span{color:var(--soft);font-size:15px}
+.events{background:var(--page)}
+.evgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.ev{background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.ev svg{display:block;width:100%;height:150px}
+.ev div{padding:18px 20px 22px}
+.ev p{color:var(--soft);font-size:15px;margin-top:8px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px;scrollbar-width:thin}
+.shot{flex:0 0 clamp(250px,30vw,360px);scroll-snap-align:start;margin:0}
+.shot svg{display:block;width:100%;aspect-ratio:4/5;border-radius:18px;background:var(--maroon)}
+.shot figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.shot figcaption b{color:var(--ink);font-weight:600}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--maroon)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.packs{background:var(--maroon);color:#fff}
+.packs .lead{color:#f3cfd5}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;align-items:stretch}
+.pk{background:#fff;color:#2a0a12;border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.pk.best{background:var(--rose)}
+.pk .tag{align-self:start;background:var(--maroon);color:#fff;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.pk .price{font:700 40px "Cormorant Garamond",serif;margin:10px 0 4px;white-space:nowrap}
+.pk .for{color:#6d4a52;font-size:15px}
+.pk ul{padding:0;margin:18px 0 24px;list-style:none;flex:1}
+.pk li{padding:9px 0 9px 26px;border-top:1px solid #f0d6db;position:relative}
+.pk li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.pk .btn{background:var(--maroon);color:#fff}
+.packs .note{color:#f3cfd5}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px;counter-reset:s}
+.step{border-top:2px solid var(--maroon);padding-top:18px}
+:root[data-theme=dark] .step{border-color:var(--rose)}
+.step h3{font-size:24px;margin-bottom:8px}
+.step p{color:var(--soft);font-size:15px}
+.step svg{width:44px;height:44px;margin-bottom:10px}
+.faq{background:var(--page)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 30px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;color:var(--gold)}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--soft);padding:0 0 16px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.contact{margin-top:26px;display:grid;gap:14px}
+.contact div{display:flex;gap:12px;align-items:baseline}
+.contact span{color:var(--soft);width:88px;flex:none;font-size:15px}
+form{background:var(--page);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px "Jost",sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+legend{font-weight:500;font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;background:var(--field);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--maroon)}
+.err{color:#c0264b;font-size:14px;min-height:1em}
+.done{grid-column:1/-1;background:var(--bg);border:1.5px solid var(--gold);border-radius:16px;padding:18px}
+.done pre{white-space:pre-wrap;font:15px/1.5 "Jost",sans-serif;margin:10px 0 14px}
+footer{background:var(--deep);color:#f3dde1;padding:48px max(5vw,16px) 32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .logo{font-size:38px;color:#fff}
+footer h3{font-size:22px;color:#fff;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:4px 0;opacity:.9}
+footer a:hover{color:var(--rose)}
+footer .wrap.small{display:block}
+.small{font-size:13px;opacity:.75;margin-top:36px;border-top:1px solid #ffffff22;padding-top:18px}
+@media(max-width:980px){.evgrid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr);max-width:560px}}
+@media(max-width:760px){
+.hero{min-height:0;grid-template-rows:auto 340px}
+.hero svg{position:relative;grid-row:2}
+.hero .copy{grid-row:1;padding-bottom:8px}
+.about,.fgrid,.book,footer .wrap{grid-template-columns:minmax(0,1fr)}
+nav ul{display:none}
+}
+@media(max-width:560px){.evgrid,.steps{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">KHAWAANI</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#work">Portfolio</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn gold" href="#book">Check your date</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  <div class="copy">
+    <h1>Khawaani</h1>
+    <p>Wedding photography for the mehndi, the baraat, the nikah and every quiet moment in between.</p>
+    <div class="acts">
+      <a class="btn gold" href="#book">Book a call</a>
+      <a class="btn line" href="#work">See the portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Your wedding, the way it really felt</h2>
+      <p class="lead" style="margin-top:18px">A wedding moves fast. The dholki goes late, the baraat arrives early and the rukhsati is over before anyone is ready. We stay close, stay quiet and catch it as it happens.</p>
+      <p class="lead">You get honest pictures of your family, your friends and the two of you. Some posed, most not. Every gallery is edited by hand and delivered in an album you will keep opening for years.</p>
+    </div>
+    <div class="facts">
+      <div><b>Every event</b><span>Dholki, mehndi, baraat, nikah, rukhsati and walima</span></div>
+      <div><b>Two shooters</b><span>One with the bride's side, one with the groom's</span></div>
+      <div><b>Photo and film</b><span>Stills, a short highlight film and the full ceremony</span></div>
+      <div><b>Printed albums</b><span>Lay-flat albums, plus a private online gallery</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band events" id="events">
+  <div class="wrap">
+    <h2>Every event, covered with care</h2>
+    <p class="lead" style="margin-top:14px">Book one day or the whole wedding. Each event has its own light and its own pace, so we plan for each one.</p>
+    <div class="evgrid" id="evgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Portfolio</h2>
+        <p class="lead" style="margin-top:12px">A few frames from recent weddings. Swipe or use the arrows.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous photo">&#8592;</button>
+        <button type="button" id="next" aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Portfolio photos"></div>
+    <p class="note">Illustrations stand in for photographs here. Replace them with your own images.</p>
+  </div>
+</section>
+
+<section class="band packs" id="packages">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <p class="lead" style="margin-top:14px">Clear prices, no surprises. Every package can be changed to fit your plans.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="note">Sample prices. Set your own before going live.</p>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>How booking works</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap fgrid">
+    <div>
+      <h2>Questions couples ask</h2>
+      <p class="lead" style="margin-top:14px">Still unsure about something? Send a message and we will answer within a day.</p>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap book">
+    <div>
+      <h2>Tell us about your wedding</h2>
+      <p class="lead" style="margin-top:14px">Share your dates and events. We will check availability and send a quote that fits.</p>
+      <div class="contact">
+        <div><span>WhatsApp</span><b>+92 300 555 0123</b></div>
+        <div><span>Email</span><b>hello@khawaani.com</b></div>
+        <div><span>Instagram</span><b>@khawaani</b></div>
+        <div><span>Hours</span><b>Mon to Sat, 11am to 8pm</b></div>
+      </div>
+      <p class="note">Sample contact details. Swap in your own.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Your name<input id="f-name" name="name" autocomplete="name" placeholder="Ayesha Khan"></label>
+      <label>Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"></label>
+      <label>Wedding date<input id="f-date" name="date" type="date"></label>
+      <label>City or venue<input id="f-city" name="city" placeholder="Lahore"></label>
+      <fieldset>
+        <legend>Events to cover</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <label class="full">Anything else?<textarea id="f-msg" name="msg" placeholder="Guest count, style you like, things that matter to you"></textarea></label>
+      <p class="err full" id="err" role="alert"></p>
+      <div class="full"><button class="btn gold" type="submit">Send enquiry</button></div>
+      <div id="done" class="done" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">KHAWAANI</a>
+      <p style="margin-top:10px;max-width:36ch">Wedding photography and film. Available for weddings across Pakistan and abroad.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="#events">Events</a><a href="#work">Portfolio</a><a href="#packages">Packages</a><a href="#faq">Questions</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="#book">+92 300 555 0123</a><a href="#book">hello@khawaani.com</a><a href="#book">@khawaani</a>
+    </div>
+  </div>
+  <p class="wrap small">&copy; <span id="yr"></span> Khawaani Photography. All rights reserved.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* garland: a drooping string of marigold beads */
+const garland=(x1,x2,y,sag,r)=>{let o='';const n=Math.round((x2-x1)/(r*1.7));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,yy=y+sag*4*t*(1-t);o+=`<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" fill="${i%5==2?'#e0115f':'#f5a524'}"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(yy-r*.3).toFixed(1)}" r="${r*.35}" fill="#ffd27a"/>`}return o};
+const lantern=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="-60" x2="0" y2="0" stroke="#f5a52499" stroke-width="1.5"/><circle class="glow" r="26" fill="#f5a52433"/><path d="M-12 0h24l6 18-6 18h-24l-6-18z" fill="#f5a524"/><path d="M0 0h12l6 18-6 18H0z" fill="#d9821a"/><rect x="-8" y="-5" width="16" height="6" rx="2" fill="#7a2a12"/></g>`;
+const couple=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">
+<ellipse cx="0" cy="0" rx="150" ry="14" fill="#00000040"/>
+<path d="M-95 0 L-72 -170 Q-70 -186 -55 -186 L-25 -186 Q-10 -186 -8 -170 L 12 0Z" fill="#f6c9cf"/>
+<path d="M-40 -186 L-25 -186 Q-10 -186 -8 -170 L 12 0 L-20 0Z" fill="#e3a5ae"/>
+<rect x="-62" y="-200" width="44" height="26" rx="8" fill="#f6c9cf"/>
+<circle cx="-40" cy="-222" r="22" fill="#c98a6b"/>
+<path d="M-66 -232 Q-40 -268 -14 -232 Q-14 -222 -40 -226 Q-66 -222 -66 -232Z" fill="#f5a524"/>
+<path d="M-40 -262 q8 -16 18 -10" stroke="#f5a524" stroke-width="5" fill="none"/>
+<path d="M-62 -160 L-20 -160" stroke="#f5a524" stroke-width="4"/>
+<path d="M20 0 Q20 -60 46 -130 L 54 -176 Q58 -196 78 -196 Q98 -196 102 -176 L110 -130 Q136 -60 150 0Z" fill="#c4163f"/>
+<path d="M78 -196 Q98 -196 102 -176 L110 -130 Q136 -60 150 0 L96 0 Q92 -80 78 -196Z" fill="#9e0f31"/>
+<path d="M24 -2 Q85 -22 148 -2" stroke="#f5a524" stroke-width="6" fill="none"/>
+<path d="M24 -30 Q85 -46 143 -30" stroke="#f5a524" stroke-width="3" fill="none"/>
+<path d="M50 -200 Q48 -252 80 -250 Q112 -252 112 -196 L124 -100 Q100 -120 102 -170 L100 -200 Q78 -196 56 -200 L54 -170 Q56 -120 34 -100Z" fill="#e0115f"/>
+<circle cx="78" cy="-214" r="19" fill="#c98a6b"/>
+<path d="M54 -222 Q56 -246 80 -246 Q102 -246 104 -222 Q92 -236 78 -236 Q64 -236 54 -222Z" fill="#e0115f"/>
+<path d="M50 -200 Q48 -252 80 -250 Q112 -252 112 -196" stroke="#f5a524" stroke-width="3" fill="none"/>
+<circle cx="78" cy="-238" r="3" fill="#f5a524"/>
+</g>`;
+const arch=(cx,base,w,h)=>{const l=cx-w/2,r=cx+w/2,sp=base-h+w*.55;return `M${l} ${base} V${sp} Q${l} ${sp-w*.45} ${cx} ${base-h} Q${r} ${sp-w*.45} ${r} ${sp} V${base}Z`};
+
+/* hero scene */
+let stars='';for(let i=0;i<70;i++)stars+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*420).toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.5+.2).toFixed(2)}"/>`;
+$('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#6b0f2a"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f6c9cf"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sky)"/>${stars}
+<path d="M-3000 640 Q-1200 600 0 640 Q300 600 600 630 T1200 610 V800 H-3000Z" fill="#4a0a1d"/>
+<path d="${arch(830,720,420,560)}" fill="#8e1838"/>
+<path d="${arch(830,720,340,490)}" fill="url(#inner)"/>
+<path d="${arch(830,720,340,490)}" fill="none" stroke="#f5a524" stroke-width="5"/>
+<rect x="590" y="715" width="480" height="18" rx="4" fill="#3a0614"/>
+<rect x="590" y="715" width="480" height="5" rx="2" fill="#a52448"/>
+${garland(620,1040,250,70,9)}${garland(655,1005,330,40,7)}
+${[640,1020].map(x=>{let o='';for(let k=0;k<12;k++)o+=`<circle cx="${x}" cy="${260+k*36}" r="9" fill="${k%2?'#f5a524':'#ffd27a'}"/>`;return o}).join('')}
+${lantern(560,120,1.1)}${lantern(1110,150,1.3)}${lantern(470,210,.8)}
+${couple(780,716,1.25)}
+<path d="M-3000 760 Q-1200 730 0 760 Q600 730 1200 760 V800 H-3000Z" fill="#2a0510"/>`;
+
+/* event icons */
+const ev=[
+['Dholki and mehndi','Colour, music and henna. Bright, busy and best shot close.',`<rect width="300" height="150" fill="#f5a524"/>${garland(-10,310,20,60,11)}${garland(-10,310,70,50,9)}<circle cx="150" cy="150" r="58" fill="#7a2a12"/><circle cx="150" cy="150" r="40" fill="#c4163f"/>`],
+['Baraat','The arrival, the dhol and the crowd at the gate.',`<rect width="300" height="150" fill="#6b0f2a"/>${[40,95,150,205,260].map((x,i)=>`<line x1="${x}" y1="0" x2="${x}" y2="${50+i%2*20}" stroke="#f5a52488"/><circle cx="${x}" cy="${60+i%2*20}" r="12" fill="#f5a524"/>`).join('')}<rect x="0" y="118" width="300" height="32" fill="#4a0a1d"/>`],
+['Nikah','The quiet, serious part. Signatures, prayers and family.',`<rect width="300" height="150" fill="#f6c9cf"/><circle cx="130" cy="78" r="34" fill="none" stroke="#f5a524" stroke-width="10"/><circle cx="170" cy="78" r="34" fill="none" stroke="#6b0f2a" stroke-width="10"/><path d="M138 36l-8 -12h16z" fill="#fff"/>`],
+['Walima','A calmer evening, portraits of the couple and the families.',`<rect width="300" height="150" fill="#4a0a1d"/>${[60,110,150,190,240].map((x,i)=>`<rect x="${x-6}" y="${70+i%2*14}" width="12" height="${80-i%2*14}" fill="#f6c9cf"/><ellipse class="glow" cx="${x}" cy="${60+i%2*14}" rx="6" ry="11" fill="#f5a524"/>`).join('')}`]];
+$('evgrid').innerHTML=ev.map(([t,d,a])=>`<article class="ev"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a}</svg><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+/* portfolio frames */
+const fr=[
+['Mehndi night','Henna, marigolds and the cousins dancing',c=>`<rect width="400" height="500" fill="#f5a524"/>${garland(-10,410,40,90,13)}${garland(-10,410,120,70,11)}${garland(-10,410,200,50,9)}<circle cx="200" cy="520" r="190" fill="#c4163f"/><circle cx="200" cy="520" r="130" fill="#7a2a12"/>`],
+['Before the baraat','The groom with his father, last button done',c=>`<rect width="400" height="500" fill="#2a0510"/>${lantern(90,140,1.4)}${lantern(300,90,1.1)}${couple(150,500,1.6).replace(/<path d="M20[\s\S]*$/,'</g>')}`],
+['The nikah','Rings, signatures and a held breath',c=>`<rect width="400" height="500" fill="#f6c9cf"/><circle cx="170" cy="250" r="80" fill="none" stroke="#f5a524" stroke-width="22"/><circle cx="240" cy="250" r="80" fill="none" stroke="#6b0f2a" stroke-width="22"/><path d="M175 160l-20-30h40z" fill="#fff"/>`],
+['Rukhsati','The last look back at home',c=>`<rect width="400" height="500" fill="#4a0a1d"/><path d="${arch(200,500,300,440)}" fill="#f6c9cf"/><path d="${arch(200,500,220,380)}" fill="#f5a524"/>${garland(50,350,130,40,10)}`],
+['Walima portraits','Golden hour, just the two of them',c=>`<rect width="400" height="500" fill="#f5a524"/><circle cx="200" cy="300" r="140" fill="#ffd27a"/><rect y="380" width="400" height="120" fill="#6b0f2a"/>${couple(170,440,1.2)}`],
+['Family table','Three generations at one table',c=>`<rect width="400" height="500" fill="#6b0f2a"/>${[60,120,180,240,300,350].map((x,i)=>`<rect x="${x-7}" y="${260+i%3*18}" width="14" height="${130-i%3*18}" fill="#f6c9cf"/><ellipse class="glow" cx="${x}" cy="${248+i%3*18}" rx="7" ry="13" fill="#f5a524"/>`).join('')}<rect y="390" width="400" height="110" fill="#2a0510"/>`]];
+$('rail').innerHTML=fr.map(([t,d,a])=>`<figure class="shot"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t)}">${a()}</svg><figcaption><b>${t}</b><br>${d}</figcaption></figure>`).join('');
+const rail=$('rail');
+const step=d=>{const w=rail.querySelector('.shot').offsetWidth+18;rail.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+/* packages */
+const pk=[
+['Single event','Rs 85,000','For one event, up to 6 hours',['One photographer','300+ edited photos','Online gallery in 3 weeks','Sneak peek within 48 hours'],''],
+['Two events','Rs 160,000','Usually mehndi and baraat, or nikah and walima',['Two photographers','700+ edited photos','3 minute highlight film','30-page lay-flat album'],'Most booked'],
+['The full wedding','Rs 290,000','Every event, dholki to walima',['Two photographers and a filmmaker','1,500+ edited photos','Highlight film and full ceremony edit','Two albums, one for each family','Couple shoot on a separate day'],'']];
+$('pgrid').innerHTML=pk.map(([n,p,f,l,t])=>`<article class="pk${t?' best':''}">${t?`<span class="tag">${t}</span>`:''}<h3>${n}</h3><div class="price">${p}</div><p class="for">${f}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#book">Ask about this</a></article>`).join('');
+
+/* steps */
+const ic={chat:'<path d="M6 10h32v20H18l-8 7v-7H6z" fill="none" stroke="currentColor" stroke-width="2.5"/>',cal:'<rect x="6" y="10" width="32" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 18h32M14 6v8M30 6v8" stroke="currentColor" stroke-width="2.5"/>',cam:'<rect x="5" y="14" width="34" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="22" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 14l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="2.5"/>',book:'<path d="M6 8h14q2 0 2 3v26q0-3-2-3H6zM38 8H24q-2 0-2 3v26q0-3 2-3h14z" fill="none" stroke="currentColor" stroke-width="2.5"/>'};
+const st=[['chat','Say hello','Send your dates and events. We reply within a day with availability.'],['cal','Lock the date','A 30% advance confirms your booking. The rest is due a week before the first event.'],['cam','Plan and shoot','We go over the schedule, family list and must-have shots, then show up early.'],['book','Get your photos','Sneak peek in two days, full gallery in three to four weeks, albums after you pick.']];
+$('steps').innerHTML=st.map(([i,t,d])=>`<div class="step"><svg viewBox="0 0 44 44" aria-hidden="true" style="color:var(--gold)">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* faq */
+const fq=[
+['How early should we book?','Six to nine months ahead for wedding season, from October to February. Smaller dates can open up closer in, so ask anyway.'],
+['Do you travel to other cities?','Yes. Travel and stay are added at cost for weddings outside the home city. Destination weddings abroad are quoted separately.'],
+['Can we have women photographers for the bride\'s side?','Yes. Tell us when you enquire and we will arrange a team that suits your family.'],
+['How many photos will we get?','It depends on the package and the length of each event. The numbers in each package are a minimum, not a cap.'],
+['Do you give the raw files?','We deliver edited, full-resolution images. Raw files are not part of any package, since they are not finished work.'],
+['Can we pick the photos for the album?','Yes. You choose your favourites from the online gallery, we lay them out, and you approve the design before it is printed.']];
+$('faqs').innerHTML=fq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* form */
+const evs=['Dholki','Mehndi','Baraat','Nikah','Rukhsati','Walima','Couple shoot'];
+$('chips').innerHTML=evs.map((e,i)=>`<label><input type="checkbox" id="ev-${i}" value="${e}">${e}</label>`).join('');
+const KEY='khawaani-draft';
+const fields=['f-name','f-phone','f-date','f-city','f-msg'];
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');fields.forEach(f=>{if(d[f])$(f).value=d[f]});(d.ev||[]).forEach(i=>{const c=$('ev-'+i);if(c)c.checked=true})}catch(e){}
+const save=()=>{try{const d={};fields.forEach(f=>d[f]=$(f).value);d.ev=evs.map((_,i)=>$('ev-'+i).checked?i:-1).filter(i=>i>=0);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+$('form').addEventListener('input',save);
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('f-name').value.trim(),phone=$('f-phone').value.trim();
+  const chosen=evs.filter((_,i)=>$('ev-'+i).checked);
+  if(!name||!phone){$('err').textContent='Please add your name and a phone number so we can reach you.';return}
+  $('err').textContent='';
+  const txt=`Wedding enquiry for Khawaani\nName: ${name}\nPhone: ${phone}\nDate: ${$('f-date').value||'Not set yet'}\nCity or venue: ${$('f-city').value.trim()||'Not set yet'}\nEvents: ${chosen.join(', ')||'Not sure yet'}\nNotes: ${$('f-msg').value.trim()||'None'}`;
+  const box=$('done');box.hidden=false;
+  box.innerHTML=`<b>Your enquiry is ready.</b> This page does not send messages yet, so copy it and send it to us on WhatsApp or email.<pre>${esc(txt)}</pre><button class="btn gold" type="button" id="copy">Copy enquiry</button>`;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied'}catch(err){$('copy').textContent='Select the text above to copy'}};
+});
+const mq=matchMedia('(max-width:760px)');const fit=()=>$('scene').setAttribute('preserveAspectRatio',mq.matches?'xMaxYMax slice':'xMaxYMax meet');fit();mq.addEventListener('change',fit);
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
